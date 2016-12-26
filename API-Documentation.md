@@ -1,0 +1,2 @@
+# API Documentation
+The api is not super hard to use, but can be tricky. After you've successfully installed the model and tested it, feel free to browse the functions here to help you understand how the whole thing works. 
