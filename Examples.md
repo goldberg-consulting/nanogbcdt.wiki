@@ -1,0 +1,27 @@
+You've done it! You've installed the required packages and the model works. Now let's get down to using the model for good. 
+
+An iPython (now Jupyter) notebook is available for you to browse. This file will provide detailed information to explain and supplement the notebook file. If you can't figure out why something is done via the code, which happens all the time, feel free to check here. If you can't find it here, feel free to email the authors. 
+
+# Examples
+## Importing critical modules
+Modules help the world go 'round. If you've correctly installed the module, you should have the all of the following dependencies (things your model needs). 
+
+''' 
+import sys
+import glob
+import fnmatch
+import os.path
+import pandas as pd
+
+import matplotlib.pyplot as plt
+
+# import API one directory above
+from nanogbcdt.DataUtil import DataUtil
+
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname("__file__"), os.path.pardir)))
+from nanogbcdt.NatVsTech import NatVsTech
+from sklearn.model_selection import GridSearchCV
+'''
+
+
+   
