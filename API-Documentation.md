@@ -504,17 +504,28 @@ Training data must be in matrix form to be ingested; target data must be in an a
 ```
 Recursive feature elimination with cross validation (RFECV) is used to identify the optimum features for training.
 
-```n_splits``` sets the number of shuffle split train/test indices to split data in train/test sets, which returns stratified randomized folds.  
+```n_splits``` sets the number of shuffle split train/test indices to split data in train/test sets, which returns stratified randomized folds. Pass an int. 
 
-```test_size=0.15``` represents the proportion of the dataset to include in the test split and should be between 0 and 1. 
+```test_size``` represents the proportion of the dataset to include in the test split and should be between 0 and 1. Pass a float <1.
 
-```random_state=0``` If 0, calls a pseudo-random number generator state used for random sampling.
+```random_state``` If 0, calls a pseudo-random number generator state used for random sampling. Pass int or 0 (random state)
 
-```cv_grid_search=False``` If true, apply an additional step that optimizes training parameters for each model run by iteratively examining the provided grid search space. 
+```cv_grid_search``` If true, apply an additional step that optimizes training parameters for each model run by iteratively examining the provided grid search space. Pass True or False
 
 ```gbc_init_params``` Provide the initial training gbc parameters. If you want to use previously optimized parameters, pass the array of parameters found in ```find_optimum_gbc_parameters(**kwargs)```
 
-```kfolds``` The number of cross validation folds.
+```kfolds``` The number of cross validation folds. Pass an integer. 
 
-```gbc_grid_params``` The provided grid search space of parameters. 
-                           find_min_boosting_stages=False):
+```gbc_grid_params``` The provided grid search space of parameters. Pass a dict. This can look as follows for gradient boosting classification. For a complete list of tunable parameters, please visit [Scikit-learn GBC](http://scikit-learn.org/stable/modules/generated/sklearn.ensemble.GradientBoostingClassifier.html). 
+  ``` python
+  GBC_GRID_SEARCH_PARAMS = {'loss': ['exponential', 'deviance'],
+			    'learning_rate': [0.01, 0.1],
+			    'min_samples_leaf': [50, 100],
+			    'random_state': [None],
+			    'max_features': ['sqrt', 'log2'],
+			    'max_depth': [5],
+			    'n_estimators': [1000]}
+  ```
+
+
+```find_min_boosting_stages``` This will enable you to ignore the ```'n_estimators'``` in ```GBC_GRID_SEARCH_PARAMS``` and automatically use a loss function to find the optimal number of boosting stages. 
