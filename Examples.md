@@ -4,9 +4,8 @@ An iPython (now Jupyter) notebook is available for you to browse. This file will
 
 # Examples
 ## Importing dependencies
-Packages help the world go 'round. If you've correctly installed the module, you should have the all of the following dependencies (things your model needs). 
+Packages help the world go 'round. If you've correctly installed the module, you should have the all of the following dependencies (things your model needs). If you're running the examples from within the cloned directory, you can follow this example directly. 
 ``` python
-   #[in] 0
    import sys
    import glob
    import fnmatch
@@ -21,6 +20,10 @@ Packages help the world go 'round. If you've correctly installed the module, you
    from nanogbcdt.NatVsTech import NatVsTech
    from sklearn.model_selection import GridSearchCV
 ```
+
+Note: ``` from nanogbcdt.DataUtil import DataUtil ``` imports the actual API, called nanogbcdt. Within that file, it imports 'DataUtil', which contains all the functions to manipulate data. 
+
+
 
 
    
