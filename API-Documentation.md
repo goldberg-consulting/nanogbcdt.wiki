@@ -4,7 +4,7 @@ The api is not super hard to use, but can be tricky. After you've successfully i
 ## Prepping and cleaning the data
 
 ### Visualizing and understanding the data
-Time-of-flight (TOF) mass analyzers are capable of recording the complete isotopic spectra during the detection of a single particle [TOF explanation](http://www.tofwerk.com). As a result TOF data consists of a time (realtime or RT) and the isotope hits for each isotope. A selection of elements are shown. 
+[Time-of-flight (TOF)](http://www.tofwerk.com) mass analyzers are capable of recording the complete isotopic spectra during the detection of a single particle [TOF explanation]. As a result TOF data consists of a time (realtime or RT) and the isotope hits for each isotope. A selection of elements are shown in the table below.  
 
 | RT    | 25Mg  | 55Mn   | 59Co  | 139La  | 140Ce  | 141Pr | _ | 238U  |
 |-------|-------|--------|-------|--------|--------|-------|---|-------|
