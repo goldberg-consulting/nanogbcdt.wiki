@@ -7,7 +7,7 @@ Jump to section:
 
 
 
-## Prepping and cleaning the data
+## Prepping and cleaning the data {#Prepping-and-cleaning-the-data}
 
 ### Visualizing and understanding the data
 [Time-of-flight (TOF)](http://www.tofwerk.com) mass analyzers are capable of recording the complete isotopic spectra during the detection of a single particle [TOF explanation]. As a result TOF data consists of a time (realtime or RT) and the isotope hits for each isotope. 
