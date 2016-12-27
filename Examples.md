@@ -33,11 +33,11 @@ Default folders to store the outputs of your models have already been created. H
     DATABASES_BASEPATH = os.path.abspath(os.path.join(os.path.dirname("__file__"), 
             'databases'))
     IMPORT_TRAINING_DATABASE_PATH = os.path.abspath(
-    	    os.path.join(DATABASES_BASEPATH, 'training_data'))
+    	os.path.join(DATABASES_BASEPATH, 'training_data'))
     IMPORT_TESTING_DATABASE_PATH = os.path.abspath(
-	    os.path.join(DATABASES_BASEPATH, 'test_data'))
+	os.path.join(DATABASES_BASEPATH, 'test_data'))
     OUTPUT_DATA_SUMMARY_PATH = os.path.abspath(
-	    os.path.join(os.path.dirname("__file__"), 'output'))
+	os.path.join(os.path.dirname("__file__"), 'output'))
 ```
 
 
