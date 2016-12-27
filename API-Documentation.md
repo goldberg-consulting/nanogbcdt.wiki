@@ -2,8 +2,8 @@
 The api is not super hard to use, but can be tricky. After you've successfully installed the model and tested it, feel free to browse the functions here to help you understand how the whole thing works. 
 
 Jump to section: 
-[Prepping and cleaning the data](## Prepping and cleaning the data)
-[Visualizing and understanding the data](### Visualizing and understanding the data)
+* [Prepping and cleaning the data](## Prepping and cleaning the data)
+* [Visualizing and understanding the data](### Visualizing and understanding the data)
 
 
 
