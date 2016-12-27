@@ -157,8 +157,8 @@ Training data must be in matrix form to be ingested; target data must be in an a
         """
         :param training_df: dataframe; dataframe containing isotope data
         :param target_df: dataframe; dataframe containing classification data
-        :param gbc_base_params: dict; dict containing initial parameters for the gbc.
-        :return: 
+        :param gbc_base_params: dict; dict containing initial parameters for the gbc
+        :return: integer; returns optimal number of boosting stages
         """
         def heldout_score(clf, X_test, y_test, max_n_estimators):
             """compute deviance scores on ``X_test`` and ``y_test``. """
@@ -198,13 +198,11 @@ GBC_INIT_PARAMS = {'loss': 'deviance', 'learning_rate': 0.1,
                                     target_df=[],
                                     gbc_search_params=[]):
         """
-        
-        
-        :param crossfolds: 
-        :param training_df: 
-        :param target_df: 
-        :param gbc_search_params: 
-        :return: 
+        :param crossfolds: int; number of crossfolds
+        :param training_df: dataframe; dataframe containing isotope data
+        :param target_df: dataframe; dataframe containing classification data
+        :param gbc_search_params: dict; dict containing gbc search space 
+        :return: dict; dict contains optimal parameters for gbc
         """
 
         grid_searcher = GridSearchCV(estimator=self.gbc_base,
