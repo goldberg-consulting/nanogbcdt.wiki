@@ -4,4 +4,4 @@ As the PyPi package is not yet ready for prime time, the following should be don
 
 Browse to the terminal and clone the repository to your computer: Enter the following:
 
-''' git clone https://github.com/eli-s-goldberg/Praetorius_Goldberg_2016.git '''
+``` git clone https://github.com/eli-s-goldberg/Praetorius_Goldberg_2016.git ```
