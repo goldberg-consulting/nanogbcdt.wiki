@@ -126,8 +126,14 @@ In typical fashion, natural and technical training data are first appended with 
 
 ##### Method: ```conform_data_for_ml```
 ``` python
+    """
+    :param training_df: dataframe; dataframe containing only training data
+    :param target_df: dataframe; dataframe containing only target data
+    :return: x, y; training data matrix; target data array
+    """
     def conform_data_for_ml(training_df, target_df):
         x = training_df.as_matrix()
         y = np.array(target_df)
         return x, y
 ```
+Training data must be in matrix form to be ingested; target data must be in an array to be ingested. The length of the matrix must be that of the array (i.e., there must be a row in the training data for every value in the array). 
