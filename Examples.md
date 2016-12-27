@@ -24,7 +24,7 @@ Packages help the world go 'round. If you've correctly installed the module, you
 
 Note: ``` from nanogbcdt.DataUtil import DataUtil ``` imports the actual API, called nanogbcdt. Within that file, it imports 'DataUtil', which contains all the functions to manipulate data. 
 
-## Setting the directory structure. 
+## Setting the directory structure
 Default folders to store the outputs of your models have already been created. However, regardless of the system you're using, it's critical to make sure that the directories are generically defined. 
 
 ``` python
