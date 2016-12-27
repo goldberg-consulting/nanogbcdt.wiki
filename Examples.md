@@ -40,6 +40,9 @@ project
 │       │   TOF_training_data1.csv
 │       │   TOF_training_data2.csv
 │       │   ...
+└───output
+│   └───data_summaries
+│   └───filtered_data
 ```
 
 
