@@ -502,4 +502,19 @@ Training data must be in matrix form to be ingested; target data must be in an a
 
     return result
 ```
+Recursive feature elimination with cross validation (RFECV) is used to identify the optimum features for training.
 
+```n_splits``` sets the number of shuffle split train/test indices to split data in train/test sets, which returns stratified randomized folds.  
+
+```test_size=0.15``` represents the proportion of the dataset to include in the test split and should be between 0 and 1. 
+
+```random_state=0``` If 0, calls a pseudo-random number generator state used for random sampling.
+
+```cv_grid_search=False``` If true, apply an additional step that optimizes training parameters for each model run by iteratively examining the provided grid search space. 
+
+```gbc_init_params``` Provide the initial training gbc parameters. If you want to use previously optimized parameters, pass the array of parameters found in ```find_optimum_gbc_parameters(**kwargs)```
+
+```kfolds``` The number of cross validation folds.
+
+```gbc_grid_params``` The provided grid search space of parameters. 
+                           find_min_boosting_stages=False):
