@@ -8,6 +8,7 @@ Jump to section:
     * [TOF training data](#tof-training-data)
 * [Cleaning the data](#cleaning-the-data)
   * [Data Utilities](#data-utilities)
+    * [Method: ```filter_na```](#method-filter_na)
 
 ## Prepping and cleaning the data
 
