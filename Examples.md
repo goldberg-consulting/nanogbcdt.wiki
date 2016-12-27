@@ -8,7 +8,7 @@ This file will provide detailed information to explain and supplement the notebo
 If you have trouble loading the dependencies or setting the directory structure, double check below for insight. 
 
 ## The right directory structure
-The organization of your directory has to mirror that of the examples directory for it to work. The directory structure is linked, but represented here for convenience.
+The organization of your directory has to mirror that of the examples directory for it to work. If you're having trouble using the API, make sure that your directory structure is exactly as shown. 
 
 ```
 project
