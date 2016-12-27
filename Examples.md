@@ -7,25 +7,8 @@ This file will provide detailed information to explain and supplement the notebo
 
 If you have trouble loading the dependencies or setting the directory structure, double check below for insight. 
 
-## Importing dependencies
-Packages help the world go 'round. If you've correctly installed the module, you should have the all of the following dependencies (things your model needs). If you're running the examples from within the cloned directory, you can follow this example directly. 
-``` python
-   import sys
-   import glob
-   import fnmatch
-   import os.path
-   import pandas as pd
-   import matplotlib.pyplot as plt
-
-   # import API one directory above
-   from nanogbcdt.DataUtil import DataUtil
-
-   sys.path.append(os.path.abspath(os.path.join(os.path.dirname("__file__"),
-        os.path.pardir)))
-   from nanogbcdt.NatVsTech import NatVsTech
-   from sklearn.model_selection import GridSearchCV
-```
-Note: ``` from nanogbcdt.DataUtil import DataUtil ``` imports the actual API, called nanogbcdt. Within that file, it imports 'DataUtil', which contains all the functions to manipulate data. The organization of your directory has to mirror that of the examples directory for it to work. The directory structure is linked, but represented here for convenience. 
+## The right directory structure
+The organization of your directory has to mirror that of the examples directory for it to work. The directory structure is linked, but represented here for convenience.
 
 ```
 project
@@ -44,6 +27,26 @@ project
 │   └───data_summaries
 │   └───filtered_data
 ```
+
+## Importing dependencies
+Packages help the world go 'round. If you've correctly installed the module, you should have the all of the following dependencies (things your model needs). If you're running the examples from within the cloned directory, you can follow this example directly. 
+``` python
+   import sys
+   import glob
+   import fnmatch
+   import os.path
+   import pandas as pd
+   import matplotlib.pyplot as plt
+
+   # import API one directory above
+   from nanogbcdt.DataUtil import DataUtil
+
+   sys.path.append(os.path.abspath(os.path.join(os.path.dirname("__file__"),
+        os.path.pardir)))
+   from nanogbcdt.NatVsTech import NatVsTech
+   from sklearn.model_selection import GridSearchCV
+```
+Note: ``` from nanogbcdt.DataUtil import DataUtil ``` imports the actual API, called nanogbcdt. Within that file, it imports 'DataUtil', which contains all the functions to manipulate data.  
 
 
 ## Setting the directory structure
