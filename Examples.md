@@ -7,21 +7,20 @@ An iPython (now Jupyter) notebook is available for you to browse. This file will
 Modules help the world go 'round. If you've correctly installed the module, you should have the all of the following dependencies (things your model needs). 
 
 ''' 
-import sys
-import glob
-import fnmatch
-import os.path
-import pandas as pd
+   import sys
+   import glob
+   import fnmatch
+   import os.path
+   import pandas as pd
+   import matplotlib.pyplot as plt
 
-import matplotlib.pyplot as plt
+   # import API one directory above
+   from nanogbcdt.DataUtil import DataUtil
 
-# import API one directory above
-from nanogbcdt.DataUtil import DataUtil
+   sys.path.append(os.path.abspath(os.path.join(os.path.dirname("__file__"), os.path.pardir)))
+   from nanogbcdt.NatVsTech import NatVsTech
+   from sklearn.model_selection import GridSearchCV
 
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname("__file__"), os.path.pardir)))
-from nanogbcdt.NatVsTech import NatVsTech
-from sklearn.model_selection import GridSearchCV
-'''
 
 
    
