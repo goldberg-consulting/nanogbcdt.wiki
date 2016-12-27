@@ -8,7 +8,7 @@ As the PyPi package is not yet ready for prime time, the following should be don
 
 2. (optional) Initialize and activate a new virtual environment (3.5.2). 
 This can be done in an IDE (e.g., pycharm), or via the terminal.
-  Succinct direction can be found here [Setting up and using Python3 Virtualenv](https://gist.github.com/evansneath/4582716)
+  1. Succinct direction can be found here [Setting up and using Python3 Virtualenv](https://gist.github.com/evansneath/4582716)
 
 3. Browse to the folder containing the directory ```Praetorius_Goldberg_2016``` and provide the following command in the terminal to load all the model dependencies: 
 
