@@ -66,9 +66,16 @@ Table 3: Abbreviated technical-only single-particle isotopic trace.
 | 8     | 0     | 0     | 0     | 0     | 1466.402 | 1.419 | _ | 0     |
 
 ### Cleaning the data
-It's important to remove any artifacts or miscellaneous things from the data that may cause spurious training artifacts. These things need to be removed with an experts assistance _only_. The choice of filtering threshold and trigger isotope is important. 
+It's important to remove any artifacts or miscellaneous things from the data that may cause spurious training artifacts. These things need to be removed with an experts assistance _only_. The choice of filtering threshold and trigger isotope is important. Various data utilities were created to make this process easy. 
 
 #### Data Utilities
-Data utilities are found in the ```DataUtil.py``` - [here](https://github.com/eli-s-goldberg/Praetorius_Goldberg_2016/blob/master/src/nanogbcdt/DataUtil.py). 
+Data utilities are found in the ```DataUtil.py``` - [here](https://github.com/eli-s-goldberg/Praetorius_Goldberg_2016/blob/master/src/nanogbcdt/DataUtil.py). For ease of use, utilities have been placed within a class. After the package has been imported (```from nanogbcdt.DataUtil import DataUtil```), the following methods are available. 
 
-For ease of use, utilities have been placed within a class. After the package has been imported (```from nanogbcdt.DataUtil import DataUtil```), the following methods are available. 
+#### Method: ```filter_na```
+``` python 
+    def filter_na(data):
+        data = data.dropna()
+        return data
+```
+
+
