@@ -11,4 +11,4 @@ Here we provide some examples for you to follow. These examples include real dat
 Want to know how to use nuts and bolts the model? Of course you do. Click here to find out how.
 
 ##  [[Authors|Authors]] 
-Information about the authors is provided here. If you're interested in who we are, come take a look! 
+Information about the authors is provided here. If you're interested in who we are, come take a look! (Note: not currently available). 
