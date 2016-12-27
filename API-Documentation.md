@@ -113,10 +113,17 @@ This method can be called to filter a data frame to remove all rows that contain
 ##### Method: ```split_target_from_training_data```
 ``` python
     def split_target_from_training_data(df, target_name='classification'):
+        """
+        :param df: dataframe; dataframe containing isotope data and column for classification
+        :param target_name: string; name of the target data column
+        :return: training_df, target_df; training dataframe, target dataframe 
+        """
         target_df = df[target_name]
         training_df = df.drop(target_name, axis=1)
         return training_df, target_df
 ```
+In typical fashion, natural and technical training data are first appended with a classification column (e.g., 0 for technical) separately, and then concatenated _en masse_ to form the training database. The training data (isotope hits) must then be split from the target data (classification) for further processing. This method provides a convenient way to create the required data frames. 
+
 ##### Method: ```conform_data_for_ml```
 ``` python
     def conform_data_for_ml(training_df, target_df):
