@@ -73,6 +73,10 @@ Data utilities are found in the ```DataUtil.py``` - [here](https://github.com/el
 
 ##### Method: ```filter_na```
 ``` python 
+    """      
+    :param data: dataframe  
+    :return: dataframe
+    """
     def filter_na(data):
         data = data.dropna()
         return data
@@ -100,4 +104,3 @@ This method can be called to filter a data frame to remove all rows that contain
         y = np.array(target_df)
         return x, y
 ```
-
