@@ -149,16 +149,219 @@ Training data must be in matrix form to be ingested; target data must be in an a
 ## NatVsTech Methods
 
 ### Method: ```find_min_boosting_stages```
+```python
+    def find_min_boosting_stages(self, training_df, target_df, gbc_base_params):
+        """
+        
+        :param training_df: 
+        :param target_df: 
+        :param gbc_base_params: 
+        :return: 
+        """
+        def heldout_score(clf, X_test, y_test, max_n_estimators):
+            """compute deviance scores on ``X_test`` and ``y_test``. """
+            clf.fit(X_test, y_test)
+            score = np.zeros((max_n_estimators,), dtype=np.float64)
+            for i, y_pred in enumerate(clf.staged_decision_function(X_test)):
+                score[i] = clf.loss_(y_test, y_pred)
+            return score
+
+        # conform src
+        conformed_data = DataUtil.conform_data_for_ml(training_df=training_df, target_df=target_df)
+
+        # determine minimum number of estimators with least overfitting
+        gbc = GradientBoostingClassifier(**gbc_base_params)
+        self.gbc_base = gbc
+
+        x_range = np.arange(gbc_base_params['n_estimators'] + 1)
+        test_score = heldout_score(gbc, conformed_data[0], conformed_data[1], gbc_base_params['n_estimators'])
+
+        # min loss according to test (normalize such that first loss is 0)
+        test_score -= test_score[0]
+        test_best_iter = x_range[np.argmin(test_score)]
+        self.optimum_boosting_stages = test_best_iter
+        return self, test_best_iter
+```
 
 ### Method: ```find_optimum_gbc_parameters```
+```python 
+    def find_optimum_gbc_parameters(self, crossfolds=5,
+                                    training_df=[],
+                                    target_df=[],
+                                    gbc_search_params=[]):
+        """
+        
+        
+        :param crossfolds: 
+        :param training_df: 
+        :param target_df: 
+        :param gbc_search_params: 
+        :return: 
+        """
+
+        grid_searcher = GridSearchCV(estimator=self.gbc_base,
+                                     cv=crossfolds,
+                                     param_grid=gbc_search_params,
+                                     n_jobs=-1)
+
+        # conform src
+        (X, y) = DataUtil.conform_data_for_ml(training_df=training_df, target_df=target_df)
+
+        # call the grid search fit using the src
+        grid_searcher.fit(X, y)
+
+        # store and print the best parameters
+        gbc_best_params = grid_searcher.best_params_
+
+        # re-initialize classifier with best params and fit
+        if self.optimum_boosting_stages:
+            gbc_best_params['n_estimators'] = self.optimum_boosting_stages
+
+        gbc_fitted = GradientBoostingClassifier(**gbc_best_params)
+
+        return gbc_fitted
+```
 
 ### Method: ```filter_noncritical_isotopes```
+```python 
+    def filter_noncritical_isotopes(self, training_df, critical_isotopes):
+        """
+        
+        :param training_df: 
+        :param critical_isotopes: 
+        :return: 
+        """
+        # drop all but critical isotopes (occurs after critical isotopes are found)
+        non_crit_isotopes = set(list(training_df)) - set(critical_isotopes)
+        return training_df.drop(non_crit_isotopes, axis=1)
+
+```
 
 ### Method: ```apply_trained_classification```
+``` python 
+    def apply_trained_classification(self,
+                                     test_data_path='',
+                                     output_summary_data_path='',
+                                     output_summary_base_name='',
+                                     gbc_fitted='gbc_fitted',
+                                     track_class_probabilities=[0.1, 0.1],
+                                     isotope_trigger='140Ce',
+                                     training_df=pd.DataFrame,
+                                     target_df=pd.DataFrame,
+                                     filter_neg=True,
+                                     apply_threshold=True,
+                                     critical_isotopes=False,  # provide an array
+                                     track_particle_counts=True):
+        """
+        
+        :param test_data_path: 
+        :param output_summary_data_path: 
+        :param output_summary_base_name: 
+        :param gbc_fitted: 
+        :param track_class_probabilities: 
+        :param isotope_trigger: 
+        :param training_df: 
+        :param target_df: 
+        :param filter_neg: 
+        :param apply_threshold: 
+        :param critical_isotopes: 
+        :param track_particle_counts: 
+        :return: 
+        """
+        X_test_predicted_track = []
+        X_test_predicted_proba_track = []
+        X_test_data_track = pd.DataFrame()
+
+        os.chdir(test_data_path)
+        test_data_names = glob.glob('*.csv')
+
+        (X, y) = DataUtil.conform_data_for_ml(training_df=training_df, target_df=target_df)
+
+        gbc = gbc_fitted.fit(X, y)
+
+        for test in test_data_names:
+
+            # initialize a variable to track the csv src names
+            run_name = str(test)
+
+            # import in test src for particular run into dataframe.
+            test_data = pd.read_csv(os.path.join(
+                test_data_path, test), header=0, index_col=0)
+            test_data.reset_index(drop=True, inplace=True)
+
+            # filter negative, if assigned
+            if filter_neg:
+                test_data = DataUtil.filter_negative(data=test_data)
+
+            # apply threshold, if assigned
+            if apply_threshold:
+                test_data = DataUtil.apply_detection_threshold(data=test_data, isotope_trigger=isotope_trigger)
+
+            # drop all but critical isotopes (occurs after critical isotopes are found)
+            if critical_isotopes:
+                non_crit_isotopes = set(list(training_df)) - set(test_data)
+                test_data = test_data.drop(non_crit_isotopes, axis=1)
+
+            # assign original src a new name for later analysis
+            X_test_preserved = test_data.copy(deep=True)
+
+            # change format for machine learning
+            X_test = test_data.as_matrix()
+
+            # use trained classifier to predict imported src
+            X_test_predicted = gbc.predict(X_test)
+            X_test_predicted_track.append(X_test_predicted)
+
+            # use trained classifier to output trained probabilities
+            X_test_predicted_proba = gbc.predict_proba(X_test)
+            X_test_predicted_proba_track.append(X_test_predicted_proba)
+
+            total_nat_above_proba_thresh = []
+            total_tech_above_proba_thresh = []
+
+            # determine the number of natural particles with prediction proba < 90%
+            if track_class_probabilities:
+                class_proba = X_test_predicted_proba
+                print(np.where(class_proba[:, 0] <= 0.5))
+                total_natural_by_proba = len(np.where(class_proba[:, 0] <= 0.5)[0])
+                total_technical_by_proba = len(np.where(class_proba[:, 1] <= 0.5)[0])
+
+                nat_above_thresh = len(np.where(class_proba[:, 0] <= track_class_probabilities[0])[0])
+                tech_above_thresh = len(np.where(class_proba[:, 1] <= track_class_probabilities[1])[0])
+
+                total_nat_above_proba_thresh = total_natural_by_proba - nat_above_thresh
+                total_tech_above_proba_thresh = total_technical_by_proba - tech_above_thresh
+
+            # keep track of particle counts in predictions
+            if track_particle_counts:
+                X_test_nat_count = list(X_test_predicted).count(1).__float__()
+                X_test_tec_count = list(X_test_predicted).count(0).__float__()
+
+                # Organize and track src for table
+                X_test_data = pd.DataFrame()
+                X_test_data['run_name'] = [run_name]
+                X_test_data['total_particle_count'] = [
+                    X_test_nat_count + X_test_tec_count]
+                X_test_data['nat_particle_count'] = [X_test_nat_count]
+                X_test_data['tec_particle_count'] = [X_test_tec_count]
+                X_test_data['nat_above_proba_thresh'] = [total_nat_above_proba_thresh]
+                X_test_data['tech_above_proba_thresh'] = [total_tech_above_proba_thresh]
+
+                X_test_data_track = X_test_data_track.append(X_test_data)
+
+                X_test_nat_proba = pd.DataFrame(X_test_predicted_proba)
+                X_test_preserved['natural_class_proba'] = np.array(X_test_nat_proba[1])
+                X_test_preserved.to_csv(os.path.join(output_summary_data_path,
+                                                     'filtered_data', str('filtered_' + run_name[:-4] +
+                                                                          output_summary_base_name)))
+
+        X_test_data_track.to_csv(os.path.join(output_summary_data_path, 'data_summaries',
+                                              output_summary_base_name), index=False)
+        return X_test_data_track
+```
+
 
 ### Method: ```rfecv_feature_identify```
-
-### Method: ```find_min_boosting_stages```
 ``` python 
     def rfecv_feature_identify(self, training_df=[], target_df=[],
                                n_splits=30, test_size=0.15, random_state=0,
@@ -299,4 +502,5 @@ Training data must be in matrix form to be ingested; target data must be in an a
 
         return result
 ```
+
 
