@@ -1,8 +1,14 @@
 # Installation 
 
-As the PyPi package is not yet ready for prime time, the following should be done. The steps are provided below and should be followed carefully.
+As the PyPi package is not yet ready for prime time, the following should be done. The steps are provided below and should be followed carefully. Note that the code should work in either python 2.7.x or 3.x. However, 3.5.2 is preferred, as it is easier to make a virtual environment with matplotlib. 
 
-1. Browse to the terminal and clone the repository to your computer. 
-  1. Enter the following:
+1. Browse to the terminal and clone the repository to your computer and enter the following: 
 
-    ``` git clone https://github.com/eli-s-goldberg/Praetorius_Goldberg_2016.git ```
+``` git clone https://github.com/eli-s-goldberg/Praetorius_Goldberg_2016.git ```
+
+2. (optional) Initialize and activate a new virtual environment (3.5.2). 
+This can be done in an IDE (e.g., pycharm), or via the terminal.
+
+3. Browse to the cloned directory ```Praetorius_Goldberg_2016``` and provide the following command in the terminal: 
+
+```sudo pip install -e ~\```
