@@ -5,8 +5,7 @@ An iPython (now Jupyter) notebook is available for you to browse. This file will
 # Examples
 ## Importing critical modules
 Modules help the world go 'round. If you've correctly installed the module, you should have the all of the following dependencies (things your model needs). 
-
-''' 
+`
    import sys
    import glob
    import fnmatch
@@ -20,7 +19,7 @@ Modules help the world go 'round. If you've correctly installed the module, you 
    sys.path.append(os.path.abspath(os.path.join(os.path.dirname("__file__"), os.path.pardir)))
    from nanogbcdt.NatVsTech import NatVsTech
    from sklearn.model_selection import GridSearchCV
-
+`
 
 
    
