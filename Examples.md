@@ -29,7 +29,7 @@ project
 ```
 
 ## Importing dependencies
-Packages help the world go 'round. If you've correctly installed the module, you should have the all of the following dependencies (things your model needs). If you're running the examples from within the cloned directory, you can follow this example directly. 
+Packages help the world go 'round. If you've correctly installed the package correctly, you should have the all of the following dependencies (things your model needs). If you're running the examples from within the cloned directory, you can follow this example directly. 
 ``` python
 import sys
 import glob
@@ -46,7 +46,7 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname("__file__"),
 from nanogbcdt.NatVsTech import NatVsTech
 from sklearn.model_selection import GridSearchCV
 ```
-Note: ``` from nanogbcdt.DataUtil import DataUtil ``` imports the actual API, called nanogbcdt. Within that file, it imports 'DataUtil', which contains all the functions to manipulate data.  
+Note: ``` from nanogbcdt.DataUtil import DataUtil ``` imports the actual API, called nanogbcdt. Within that file, it imports 'DataUtil', which contains all the functions to manipulate data. If you've somehow messed up the installation of the package, or are using the API's directly without a pip install (i.e., copying the nanogbcdt folder and using the api directly), this call may not work for you. However, simply append the path to the file containing the ```DatUtil.py``` file and ```NatVsTech.py``` files and import the package from the relative path.  
 
 
 ## Setting the directory structure
