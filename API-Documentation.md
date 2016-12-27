@@ -15,7 +15,7 @@ Jump to section:
   * [Method: ```find_min_boosting_stages```](#method-find_min_boosting_stages)
   * [Method: ```find_optimum_gbc_parameters```](#method-find_optimum_gbc_parameters)
   * [Method: ```filter_noncritical_isotopes```](#method-filter_noncritical_isotopes)
-  * [ethod: ```apply_trained_classification```](#method-apply_trained_classification)
+  * [Method: ```apply_trained_classification```](#method-apply_trained_classification)
   * [Method: ```rfecv_feature_identify```](#method-rfecv_feature_identify)
 
 ***
