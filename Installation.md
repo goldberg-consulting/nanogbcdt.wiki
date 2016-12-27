@@ -11,6 +11,6 @@ This can be done in an IDE (e.g., pycharm), or via the terminal.
 
 3. Browse to the folder containing the directory ```Praetorius_Goldberg_2016``` and provide the following command in the terminal to load all the model dependencies: 
 
-```sudo pip install -e \Praetorius_Goldberg_2016```
+  ```sudo pip install -e \Praetorius_Goldberg_2016```
 
 In the future, when the development for this package has reached a pareto point, it will be hosted via PyPi, enabling it to be simply installed via the pip command.
