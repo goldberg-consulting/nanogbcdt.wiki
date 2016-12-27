@@ -3,10 +3,11 @@ The api is not super hard to use, but can be tricky. After you've successfully i
 
 Jump to section: 
 * [Prepping and cleaning the data](#prepping-and-cleaning-the-data)
-* [Visualizing and understanding the data](#visualizing-and-understanding-the-data)
-  * [TOF data](#tof-data)
-  * [TOF training data](#tof-training-data)
-* [Data Utilities](#data-utilities)
+  * [Visualizing and understanding the data](#visualizing-and-understanding-the-data)
+    * [TOF data](#tof-data)
+    * [TOF training data](#tof-training-data)
+* [Cleaning the data](#cleaning-the-data)
+  * [Data Utilities](#data-utilities)
 
 ## Prepping and cleaning the data
 
@@ -64,8 +65,10 @@ Table 3: Abbreviated technical-only single-particle isotopic trace.
 | 7     | 0     | 0.814 | 0     | 0     | 420.567  | 1.133 | _ | 0     |
 | 8     | 0     | 0     | 0     | 0     | 1466.402 | 1.419 | _ | 0     |
 
+### Cleaning the data
+It's important to remove any artifacts or miscellaneous things from the data that may cause spurious training artifacts. These things need to be removed with an experts assistance _only_. The choice of filtering threshold and trigger isotope is important. 
 
-### Data Utilities
+#### Data Utilities
 Data utilities are found in the ```DataUtil.py``` - [here](https://github.com/eli-s-goldberg/Praetorius_Goldberg_2016/blob/master/src/nanogbcdt/DataUtil.py). 
 
 For ease of use, utilities have been placed within a class. After the package has been imported (```from nanogbcdt.DataUtil import DataUtil```), the following methods are available. 
