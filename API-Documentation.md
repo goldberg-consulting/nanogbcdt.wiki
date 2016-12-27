@@ -21,12 +21,14 @@ Table 1: Abbreviated single-particle isotopic trace.
 | 4.213 | 1.243 | 0      | 0     | 4.99   | 7.862  | 0     | _ | 0     |
 | 5.053 | 0     | -0.024 | 0     | 1.357  | 8.095  | 0     |   | 0.952 |
 
+
 As you can see, the data is somewhat non-sensical on first inspection. There are a lot of values and it's unclear what is important. Further, you can see that some hits are negative, which is a calibration artifact. We're looking for cerium hits, because we want to use the model to distinguish between engineered and natural cerium nano materials. As such, we're also suspicious of any particle with a low cerium response signal (RT 3.148-5.053).
 
 #### What does TOF _training_ data look like? 
 To train the classifier to distinguish between engineered and natural nano materials, we need to first show it what engineered and technical particles look like. In a very simplified explanation, as best as can be controlled, the natural training data is derived from a source with no known contamination of engineered cerium nano materials. 
 
 Table 2: Abbreviated natural-onlysingle-particle isotopic trace.
+
 | index | 25Mg   | 55Mn   | 59Co   | 139La   | 140Ce   | 141Pr  | _ | 238U   |
 |-------|--------|--------|--------|---------|---------|--------|---|--------|
 | 1     | 2.6333 | 0      | 0      | 10.2713 | 25.814  | 2.0285 | _ | 0      |
@@ -42,6 +44,7 @@ Table 2: Abbreviated natural-onlysingle-particle isotopic trace.
 The engineered training data is derived by artificially spiking a solution with technical cerium nano materials . The method is described in detail in the publication. 
 
 Table 3: Abbreviated technical-only single-particle isotopic trace.
+
 | index | 25Mg  | 55Mn  | 59Co     | 139La | 140Ce    | 141Pr | _ | 238U  |
 |-------|-------|-------|----------|-------|----------|-------|---|-------|
 | 1     | 0.357 | 0     | 0.000000 | 0     | 432.628  | 0.719 | _ | 0     |
