@@ -4,7 +4,7 @@ The api is not super hard to use, but can be tricky. After you've successfully i
 Jump to section: 
 * [Prepping and cleaning the data](#prepping-and-cleaning-the-data)
 * [Visualizing and understanding the data](#visualizing-and-understanding-the-data)
-* [What does TOF data look like from a _natural_ source?](#what-does-TOF-data-look-like-from-a-natural-source)
+* [What does TOF data look like from a _natural_ source?](#what-does-TOF-data)
 * [Prepping and cleaning the data](#prepping-and-cleaning-the-data)
 * [Prepping and cleaning the data](#prepping-and-cleaning-the-data)
 
