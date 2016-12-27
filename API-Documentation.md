@@ -4,9 +4,9 @@ The api is not super hard to use, but can be tricky. After you've successfully i
 Jump to section: 
 * [Prepping and cleaning the data](#prepping-and-cleaning-the-data)
 * [Visualizing and understanding the data](#visualizing-and-understanding-the-data)
-* [What does TOF data look like from a _natural_ source?](#what-does-TOF-data-look-like-from-a-_natural_-source)
-* [Prepping and cleaning the data](#prepping-and-cleaning-the-data)
-* [Prepping and cleaning the data](#prepping-and-cleaning-the-data)
+* [TOF data](#tof-data)
+* [TOF training data](#tof-training-data)
+* [Data Utilities](#data-utilities)
 
 
 
@@ -15,7 +15,7 @@ Jump to section:
 ### Visualizing and understanding the data
 [Time-of-flight (TOF)](http://www.tofwerk.com) mass analyzers are capable of recording the complete isotopic spectra during the detection of a single particle [TOF explanation]. As a result TOF data consists of a time (realtime or RT) and the isotope hits for each isotope. 
 
-#### What does TOF data look like from a _natural_ source? 
+#### TOF Data
 Great question. Let's look. A selection of elements are shown in the table below from a sample taken from an unknown location (i.e., not a purely natural or engineered).  
 
 Table 1: Abbreviated single-particle isotopic trace.
@@ -34,7 +34,7 @@ Table 1: Abbreviated single-particle isotopic trace.
 
 As you can see, the data is somewhat non-sensical on first inspection. There are a lot of values and it's unclear what is important. Further, you can see that some hits are negative, which is a calibration artifact. We're looking for cerium hits, because we want to use the model to distinguish between engineered and natural cerium nano materials. As such, we're also suspicious of any particle with a low cerium response signal (RT 3.148-5.053).
 
-#### What does TOF _training_ data look like? 
+#### TOF training data
 To train the classifier to distinguish between engineered and natural nano materials, we need to first show it what engineered and technical particles look like. In a very simplified explanation, as best as can be controlled, the natural training data is derived from a source with no known contamination of engineered cerium nano materials. 
 
 Table 2: Abbreviated natural-onlysingle-particle isotopic trace.
