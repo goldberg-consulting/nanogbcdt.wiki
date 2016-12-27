@@ -5,13 +5,12 @@ Jump to section:
   * [Visualizing and understanding the data](#visualizing-and-understanding-the-data)
     * [TOF data](#tof-data)
     * [TOF training data](#tof-training-data)
-* [Cleaning the data](#cleaning-the-data)
-  * [Data Utilities](#data-utilities)
-    * [Method: ```filter_na```](#method-filter_na)
-    * [Method: ```filter_negative```](#method-filter_negative)
-    * [Method: ```apply_detection_threshold```](#method-apply_detection_threshold)
-    * [Method: ```split_target_from_training_data```](#method-split_target_from_training_data)
-    * [Method: ```conform_data_for_ml```](#method-conform_data_for_ml)
+* [Data Utilities](#data-utilities)
+  * [Method: ```filter_na```](#method-filter_na)
+  * [Method: ```filter_negative```](#method-filter_negative)
+  * [Method: ```apply_detection_threshold```](#method-apply_detection_threshold)
+  * [Method: ```split_target_from_training_data```](#method-split_target_from_training_data)
+  * [Method: ```conform_data_for_ml```](#method-conform_data_for_ml)
 * [NatVsTech Methodsa](#natvstech-methods)
   * [Method: ```find_min_boosting_stages```](#method-find_min_boosting_stages)
   * [Method: ```find_optimum_gbc_parameters```](#method-find_optimum_gbc_parameters)
@@ -78,13 +77,12 @@ Table 3: Abbreviated technical-only single-particle isotopic trace.
 | 8     | 0     | 0     | 0     | 0     | 1466.402 | 1.419 | _ | 0     |
 
 ***
-## Cleaning the data
+## Data Utilities
 It's important to remove any artifacts or miscellaneous things from the data that may cause spurious training artifacts. These things need to be removed with an experts assistance _only_. The choice of filtering threshold and trigger isotope is important. Various data utilities were created to make this process easy. 
 
-### Data Utilities
 Data utilities are found in the ```DataUtil.py``` - [here](https://github.com/eli-s-goldberg/Praetorius_Goldberg_2016/blob/master/src/nanogbcdt/DataUtil.py). For ease of use, utilities have been placed within a class. After the package has been imported (```from nanogbcdt.DataUtil import DataUtil```), the following methods are available. 
 
-#### Method: ```filter_na```
+### Method: ```filter_na```
 ``` python 
     """      
     :param data: dataframe  
@@ -96,7 +94,7 @@ Data utilities are found in the ```DataUtil.py``` - [here](https://github.com/el
 ```
 This method can be called to filter a data frame to remove all rows that contain a column with an n/a value. Supervised machine learning requires that all data employed for training and testing have the same features (i.e., isotopes). This removes all data that doesn't conform to this criteria. 
 
-#### Method: ```filter_negative```
+### Method: ```filter_negative```
 ```python 
     """      
     :param data: dataframe  
@@ -109,7 +107,7 @@ This method can be called to filter a data frame to remove all rows that contain
 ```
 This method can be called to filter a data frame to remove all rows that contain a column with an negative value. At this time it is the authors opinion that negative TOF isotope values should always be removed from training/classification. 
 
-#### Method: ```apply_detection_threshold ```
+### Method: ```apply_detection_threshold ```
 ``` python 
     """      
     :param data: dataframe  
@@ -123,7 +121,7 @@ This method can be called to filter a data frame to remove all rows that contain
 ```
 This method can be called to filter a data frame to remove all rows that contain a value within the ```isotope_trigger``` column below that established by the ```threshold_value```. 
 
-#### Method: ```split_target_from_training_data```
+### Method: ```split_target_from_training_data```
 ``` python
     def split_target_from_training_data(df, target_name='classification'):
         """
@@ -137,7 +135,7 @@ This method can be called to filter a data frame to remove all rows that contain
 ```
 In typical fashion, natural and technical training data are first appended with a classification column (e.g., 0 for technical) separately, and then concatenated _en masse_ to form the training database. The training data (isotope hits) must then be split from the target data (classification) for further processing. This method provides a convenient way to create the required data frames. 
 
-#### Method: ```conform_data_for_ml```
+### Method: ```conform_data_for_ml```
 ``` python
     """
     :param training_df: dataframe; dataframe containing only training data
