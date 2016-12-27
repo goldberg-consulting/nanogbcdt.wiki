@@ -2,12 +2,12 @@
 The api is not super hard to use, but can be tricky. After you've successfully installed the model and tested it, feel free to browse the functions here to help you understand how the whole thing works. 
 
 Jump to section: 
-* [Prepping and cleaning the data](##Prepping-and-cleaning-the-data)
-* [Visualizing and understanding the data](#Visualizing-and-understanding-the-data)
+* [Prepping and cleaning the data](#prepping-and-cleaning-the-data)
+* [Visualizing and understanding the data](#visualizing-and-understanding-the-data)
 
 
 
-## Prepping and cleaning the data {#Prepping-and-cleaning-the-data}
+## Prepping and cleaning the data <a id="prepping-and-cleaning-the-data"></a>
 
 ### Visualizing and understanding the data
 [Time-of-flight (TOF)](http://www.tofwerk.com) mass analyzers are capable of recording the complete isotopic spectra during the detection of a single particle [TOF explanation]. As a result TOF data consists of a time (realtime or RT) and the isotope hits for each isotope. 
