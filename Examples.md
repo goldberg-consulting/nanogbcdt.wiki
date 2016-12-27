@@ -5,7 +5,7 @@ You've done it! You've installed the required packages and the model works. Now 
 
 This file will provide detailed information to explain and supplement the notebook file. If you can't figure out why something is done via the code, which happens all the time, feel free to check here. If you can't find it here, feel free to email the authors. 
 
-If you have trouble going through that example
+If you have trouble loading the dependencies or setting the directory structure, double check below for insight. 
 
 ## Importing dependencies
 Packages help the world go 'round. If you've correctly installed the module, you should have the all of the following dependencies (things your model needs). If you're running the examples from within the cloned directory, you can follow this example directly. 
@@ -25,8 +25,27 @@ Packages help the world go 'round. If you've correctly installed the module, you
    from nanogbcdt.NatVsTech import NatVsTech
    from sklearn.model_selection import GridSearchCV
 ```
+Note: ``` from nanogbcdt.DataUtil import DataUtil ``` imports the actual API, called nanogbcdt. Within that file, it imports 'DataUtil', which contains all the functions to manipulate data. The organization of your directory has to mirror that of the examples directory for it to work. The directory structure is linked, but represented here for convenience. 
 
-Note: ``` from nanogbcdt.DataUtil import DataUtil ``` imports the actual API, called nanogbcdt. Within that file, it imports 'DataUtil', which contains all the functions to manipulate data. 
+```
+project
+│   README.md
+│   file001.txt    
+│
+└───folder1
+│   │   file011.txt
+│   │   file012.txt
+│   │
+│   └───subfolder1
+│       │   file111.txt
+│       │   file112.txt
+│       │   ...
+│   
+└───folder2
+    │   file021.txt
+    │   file022.txt
+```
+
 
 ## Setting the directory structure
 Default folders to store the outputs of your models have already been created. However, regardless of the system you're using, it's critical to make sure that the directories are generically defined. 
