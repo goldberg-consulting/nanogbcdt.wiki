@@ -83,13 +83,33 @@ Data utilities are found in the ```DataUtil.py``` - [here](https://github.com/el
 ```
 This method can be called to filter a data frame to remove all rows that contain a column with an n/a value. Supervised machine learning requires that all data employed for training and testing have the same features (i.e., isotopes). This removes all data that doesn't conform to this criteria. 
 
+##### Method: ```filter_negative```
+```python 
+    """      
+    :param data: dataframe  
+    :return: dataframe
+    """
+    def filter_negative(data):
+        data = data[data >= 0].dropna()
+        return data
+
+```
+This method can be called to filter a data frame to remove all rows that contain a column with an negative value. At this time it is the authors opinion that negative TOF isotope values should always be removed from training/classification. 
 
 ##### Method: ```apply_detection_threshold ```
 ``` python 
+    """      
+    :param data: dataframe  
+    :param isotope_trigger: string; isotope name
+    :param threshold_value: float; isotope hit value  
+    :return: dataframe
+    """
     def apply_detection_threshold(data, isotope_trigger='140Ce', threshold_value=0):
         data = data[data[isotope_trigger] >= threshold_value].dropna()
         return data
 ```
+This method can be called to filter a data frame to remove all rows that contain a value within the ```isotope_trigger``` column below that established by the ```threshold_value```. 
+
 ##### Method: ```split_target_from_training_data```
 ``` python
     def split_target_from_training_data(df, target_name='classification'):
