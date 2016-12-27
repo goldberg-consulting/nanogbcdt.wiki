@@ -29,21 +29,17 @@ Note: ``` from nanogbcdt.DataUtil import DataUtil ``` imports the actual API, ca
 
 ```
 project
-│   README.md
-│   file001.txt    
+│   Your_NatVsTech_file.py
 │
-└───folder1
-│   │   file011.txt
-│   │   file012.txt
-│   │
-│   └───subfolder1
-│       │   file111.txt
-│       │   file112.txt
+└───databases
+│   └───test_data
+│       │   TOF_test_data1.csv
+│       │   TOF_test_data2.csv
 │       │   ...
-│   
-└───folder2
-    │   file021.txt
-    │   file022.txt
+│   └───training_data
+│       │   TOF_training_data1.csv
+│       │   TOF_training_data2.csv
+│       │   ...
 ```
 
 
