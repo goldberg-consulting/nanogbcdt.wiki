@@ -16,7 +16,8 @@ Packages help the world go 'round. If you've correctly installed the module, you
    # import API one directory above
    from nanogbcdt.DataUtil import DataUtil
 
-   sys.path.append(os.path.abspath(os.path.join(os.path.dirname("__file__"), os.path.pardir)))
+   sys.path.append(os.path.abspath(os.path.join(os.path.dirname("__file__"),
+        os.path.pardir)))
    from nanogbcdt.NatVsTech import NatVsTech
    from sklearn.model_selection import GridSearchCV
 ```
@@ -27,8 +28,10 @@ Note: ``` from nanogbcdt.DataUtil import DataUtil ``` imports the actual API, ca
 Default folders to store the outputs of your models have already been created. However, regardless of the system you're using, it's critical to make sure that the directories are generically defined. 
 
 ``` python
-    PARENT_PATH = os.path.abspath(os.path.join(os.path.dirname("__file__"), os.path.pardir))
-    DATABASES_BASEPATH = os.path.abspath(os.path.join(os.path.dirname("__file__"), 'databases'))
+    PARENT_PATH = os.path.abspath(os.path.join(os.path.dirname("__file__"), 
+        os.path.pardir))
+    DATABASES_BASEPATH = os.path.abspath(os.path.join(os.path.dirname("__file__"), 
+        'databases'))
     IMPORT_TRAINING_DATABASE_PATH = os.path.abspath(
     	os.path.join(DATABASES_BASEPATH, 'training_data'))
     IMPORT_TESTING_DATABASE_PATH = os.path.abspath(
