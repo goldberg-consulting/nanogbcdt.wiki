@@ -1,8 +1,8 @@
+# Getting started with the examples
 You've done it! You've installed the required packages and the model works. Now let's get down to using the model for good. 
 
-An iPython (now Jupyter) notebook is available for you to browse. This file will provide detailed information to explain and supplement the notebook file. If you can't figure out why something is done via the code, which happens all the time, feel free to check here. If you can't find it here, feel free to email the authors. 
+[An iPython (now Jupyter) notebook is available for you to browse](https://github.com/eli-s-goldberg/Praetorius_Goldberg_2016/blob/master/src/examples/NatVsTech_API_example.ipynb). This file will provide detailed information to explain and supplement the notebook file. If you can't figure out why something is done via the code, which happens all the time, feel free to check here. If you can't find it here, feel free to email the authors. 
 
-# Examples
 ## Importing dependencies
 Packages help the world go 'round. If you've correctly installed the module, you should have the all of the following dependencies (things your model needs). If you're running the examples from within the cloned directory, you can follow this example directly. 
 ``` python
