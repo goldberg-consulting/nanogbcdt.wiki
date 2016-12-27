@@ -5,6 +5,8 @@ You've done it! You've installed the required packages and the model works. Now 
 
 This file will provide detailed information to explain and supplement the notebook file. If you can't figure out why something is done via the code, which happens all the time, feel free to check here. If you can't find it here, feel free to email the authors. 
 
+If you have trouble going through that example
+
 ## Importing dependencies
 Packages help the world go 'round. If you've correctly installed the module, you should have the all of the following dependencies (things your model needs). If you're running the examples from within the cloned directory, you can follow this example directly. 
 ``` python
