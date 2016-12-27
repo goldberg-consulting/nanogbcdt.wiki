@@ -9,6 +9,7 @@ The api is not super hard to use, but can be tricky. After you've successfully i
 #### What does TOF data look like from a _natural_ source? 
 Great question. Let's look. A selection of elements are shown in the table below from a sample taken from an unknown location (i.e., not a purely natural or engineered).  
 
+Table 1: Abbreviated single-particle isotopic trace.
 | RT    | 25Mg  | 55Mn   | 59Co  | 139La  | 140Ce  | 141Pr | _ | 238U  |
 |-------|-------|--------|-------|--------|--------|-------|---|-------|
 | 0.073 | 0     | 1.162  | 0     | 24.809 | 53.723 | 0.571 | _ | 0     |
@@ -22,8 +23,35 @@ Great question. Let's look. A selection of elements are shown in the table below
 
 As you can see, the data is somewhat non-sensical on first inspection. There are a lot of values and it's unclear what is important. Further, you can see that some hits are negative, which is a calibration artifact. We're looking for cerium hits, because we want to use the model to distinguish between engineered and natural cerium nano materials. As such, we're also suspicious of any particle with a low cerium response signal (RT 3.148-5.053).
 
-  
+#### What does TOF _training_ data look like? 
+To train the classifier to distinguish between engineered and natural nano materials, we need to first show it what engineered and technical particles look like. In a very simplified explanation, as best as can be controlled, the natural training data is derived from a source with no known contamination of engineered cerium nano materials. 
 
+Table 2: Abbreviated natural-onlysingle-particle isotopic trace.
+| index | 25Mg   | 55Mn   | 59Co   | 139La   | 140Ce   | 141Pr  | _ | 238U   |
+|-------|--------|--------|--------|---------|---------|--------|---|--------|
+| 1     | 2.6333 | 0      | 0      | 10.2713 | 25.814  | 2.0285 | _ | 0      |
+| 2     | 1.5857 | 1.3047 | 0      | 4.4571  | 6.1618  | 0.4    | _ | 0.0095 |
+| 3     | 0      | 0      | 0      | 4.6571  | 14.3189 | 2.0143 | _ | 0.2143 |
+| 4     | 5.3095 | 1.2286 | 0.8476 | 2.8143  | 19.4236 | 4.738  | _ | 0      |
+| 5     | 0      | 1.2428 | 0      | 3.1571  | 7.4332  | 0      | _ | 0      |
+| 6     | 1.6476 | 0      | 0.2762 | 7.638   | 6.6618  | 3.2333 | _ | 1.619  |
+| 7     | 0.8905 | 2.7476 | 0      | 0.5762  | 125.97  | 0      | _ | 0      |
+| 8     | 0      | 1.9809 | 0      | 15.6284 | 16.1141 | 2.019  | _ | 0.6905 |
+
+
+The engineered training data is derived by artificially spiking a solution with technical cerium nano materials . The method is described in detail in the publication. 
+
+Table 3: Abbreviated technical-only single-particle isotopic trace.
+| index | 25Mg  | 55Mn  | 59Co     | 139La | 140Ce    | 141Pr | _ | 238U  |
+|-------|-------|-------|----------|-------|----------|-------|---|-------|
+| 1     | 0.357 | 0     | 0.000000 | 0     | 432.628  | 0.719 | _ | 0     |
+| 2     | 0     | 0     | 0.010000 | 0     | 1217.367 | 2.052 | _ | 0     |
+| 3     | 0     | 1.367 | 0.000000 | 0     | 855.747  | 2.033 | _ | 1.786 |
+| 4     | 0     | 0     | 0.657000 | 1.829 | 742.554  | 0     | _ | 0     |
+| 5     | 0     | 0     | 0.000000 | 0     | 323.087  | 0     | _ | 0.738 |
+| 6     | 0     | 0     | 2.976000 | 0.976 | 481.185  | 1.271 | _ | 0.419 |
+| 7     | 0     | 0.814 | 0.000000 | 0     | 420.567  | 1.133 | _ | 0     |
+| 8     | 0     | 0     | 0.000000 | 0     | 1466.402 | 1.419 | _ | 0     |
 
 
 ### Data Utilities
