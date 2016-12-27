@@ -4,11 +4,9 @@ The api is not super hard to use, but can be tricky. After you've successfully i
 Jump to section: 
 * [Prepping and cleaning the data](#prepping-and-cleaning-the-data)
 * [Visualizing and understanding the data](#visualizing-and-understanding-the-data)
-* [TOF data](#tof-data)
-* [TOF training data](#tof-training-data)
+  * [TOF data](#tof-data)
+  * [TOF training data](#tof-training-data)
 * [Data Utilities](#data-utilities)
-
-
 
 ## Prepping and cleaning the data
 
