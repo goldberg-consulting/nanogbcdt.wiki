@@ -71,11 +71,33 @@ It's important to remove any artifacts or miscellaneous things from the data tha
 #### Data Utilities
 Data utilities are found in the ```DataUtil.py``` - [here](https://github.com/eli-s-goldberg/Praetorius_Goldberg_2016/blob/master/src/nanogbcdt/DataUtil.py). For ease of use, utilities have been placed within a class. After the package has been imported (```from nanogbcdt.DataUtil import DataUtil```), the following methods are available. 
 
-#### Method: ```filter_na```
+##### Method: ```filter_na```
 ``` python 
     def filter_na(data):
         data = data.dropna()
         return data
 ```
+This method can be called to filter a data frame to remove all rows that contain a column with an n/a value. Supervised machine learning requires that all data employed for training and testing have the same features (i.e., isotopes). This removes all data that doesn't conform to this criteria. 
 
+
+##### Method: ```apply_detection_threshold ```
+``` python 
+    def apply_detection_threshold(data, isotope_trigger='140Ce', threshold_value=0):
+        data = data[data[isotope_trigger] >= threshold_value].dropna()
+        return data
+```
+##### Method: ```split_target_from_training_data```
+``` python
+    def split_target_from_training_data(df, target_name='classification'):
+        target_df = df[target_name]
+        training_df = df.drop(target_name, axis=1)
+        return training_df, target_df
+```
+##### Method: ```conform_data_for_ml```
+``` python
+    def conform_data_for_ml(training_df, target_df):
+        x = training_df.as_matrix()
+        y = np.array(target_df)
+        return x, y
+```
 
