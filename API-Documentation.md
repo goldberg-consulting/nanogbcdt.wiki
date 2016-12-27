@@ -155,10 +155,9 @@ Training data must be in matrix form to be ingested; target data must be in an a
 ```python
     def find_min_boosting_stages(self, training_df, target_df, gbc_base_params):
         """
-        
-        :param training_df: 
-        :param target_df: 
-        :param gbc_base_params: 
+        :param training_df: dataframe; dataframe containing isotope data
+        :param target_df: dataframe; dataframe containing classification data
+        :param gbc_base_params: dict; dict containing initial parameters for the gbc.
         :return: 
         """
         def heldout_score(clf, X_test, y_test, max_n_estimators):
@@ -186,6 +185,12 @@ Training data must be in matrix form to be ingested; target data must be in an a
         return self, test_best_iter
 ```
 
+```gbc_base_params``` A dict containing the initial training parameters for the gradient boosting classifier. Pass a dict. A sample dict is provided below: 
+``` python
+GBC_INIT_PARAMS = {'loss': 'deviance', 'learning_rate': 0.1,
+		   'min_samples_leaf': 100, 'n_estimators': 1000,
+		   'max_depth': 5, 'random_state': None, 'max_features': 'sqrt'}
+```
 ### Method: ```find_optimum_gbc_parameters```
 ```python 
     def find_optimum_gbc_parameters(self, crossfolds=5,
