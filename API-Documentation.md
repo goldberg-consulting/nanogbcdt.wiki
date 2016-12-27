@@ -10,6 +10,7 @@ The api is not super hard to use, but can be tricky. After you've successfully i
 Great question. Let's look. A selection of elements are shown in the table below from a sample taken from an unknown location (i.e., not a purely natural or engineered).  
 
 Table 1: Abbreviated single-particle isotopic trace.
+
 | RT    | 25Mg  | 55Mn   | 59Co  | 139La  | 140Ce  | 141Pr | _ | 238U  |
 |-------|-------|--------|-------|--------|--------|-------|---|-------|
 | 0.073 | 0     | 1.162  | 0     | 24.809 | 53.723 | 0.571 | _ | 0     |
