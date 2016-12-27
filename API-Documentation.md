@@ -12,7 +12,12 @@ Jump to section:
     * [Method: ```apply_detection_threshold```](#method-apply_detection_threshold)
     * [Method: ```split_target_from_training_data```](#method-split_target_from_training_data)
     * [Method: ```conform_data_for_ml```](#method-conform_data_for_ml)
-
+* [NatVsTech Methodsa](#natvstech-methods)
+  * [Method: ```find_min_boosting_stages```](#method-find_min_boosting_stages)
+  * [Method: ```find_optimum_gbc_parameters```](#method-find_optimum_gbc_parameters)
+  * [Method: ```filter_noncritical_isotopes```](#method-filter_noncritical_isotopes)
+  * [ethod: ```apply_trained_classification```](#method-apply_trained_classification)
+  * [Method: ```rfecv_feature_identify```](#method-rfecv_feature_identify)
 
 ***
 
