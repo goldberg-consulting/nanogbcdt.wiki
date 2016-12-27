@@ -3,9 +3,10 @@ You've done it! You've installed the required packages and the model works. Now 
 An iPython (now Jupyter) notebook is available for you to browse. This file will provide detailed information to explain and supplement the notebook file. If you can't figure out why something is done via the code, which happens all the time, feel free to check here. If you can't find it here, feel free to email the authors. 
 
 # Examples
-## Importing critical modules
-Modules help the world go 'round. If you've correctly installed the module, you should have the all of the following dependencies (things your model needs). 
+## Importing dependencies
+Packages help the world go 'round. If you've correctly installed the module, you should have the all of the following dependencies (things your model needs). 
 ``` python
+   #[in] 0
    import sys
    import glob
    import fnmatch
