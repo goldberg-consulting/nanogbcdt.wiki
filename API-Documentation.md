@@ -9,6 +9,10 @@ Jump to section:
 * [Cleaning the data](#cleaning-the-data)
   * [Data Utilities](#data-utilities)
     * [Method: ```filter_na```](#method-filter_na)
+    * [Method: ```filter_negative```](#method-filter_negative)
+    * [Method: ```apply_detection_threshold```](#method-apply_detection_threshold)
+    * [Method: ```split_target_from_training_data```](#method-split_target_from_training_data)
+    * [Method: ```conform_data_for_ml```](#method-conform_data_for_ml)
 
 ## Prepping and cleaning the data
 
