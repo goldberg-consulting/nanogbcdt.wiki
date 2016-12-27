@@ -31,20 +31,20 @@ project
 ## Importing dependencies
 Packages help the world go 'round. If you've correctly installed the module, you should have the all of the following dependencies (things your model needs). If you're running the examples from within the cloned directory, you can follow this example directly. 
 ``` python
-   import sys
-   import glob
-   import fnmatch
-   import os.path
-   import pandas as pd
-   import matplotlib.pyplot as plt
+import sys
+import glob
+import fnmatch
+import os.path
+import pandas as pd
+import matplotlib.pyplot as plt
 
-   # import API one directory above
-   from nanogbcdt.DataUtil import DataUtil
+# import API one directory above
+from nanogbcdt.DataUtil import DataUtil
 
-   sys.path.append(os.path.abspath(os.path.join(os.path.dirname("__file__"),
-        os.path.pardir)))
-   from nanogbcdt.NatVsTech import NatVsTech
-   from sklearn.model_selection import GridSearchCV
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname("__file__"),
+    os.path.pardir)))
+from nanogbcdt.NatVsTech import NatVsTech
+from sklearn.model_selection import GridSearchCV
 ```
 Note: ``` from nanogbcdt.DataUtil import DataUtil ``` imports the actual API, called nanogbcdt. Within that file, it imports 'DataUtil', which contains all the functions to manipulate data.  
 
@@ -53,16 +53,16 @@ Note: ``` from nanogbcdt.DataUtil import DataUtil ``` imports the actual API, ca
 Default folders to store the outputs of your models have already been created. However, regardless of the system you're using, it's critical to make sure that the directories are generically defined. 
 
 ``` python
-    PARENT_PATH = os.path.abspath(os.path.join(os.path.dirname("__file__"), 
-        os.path.pardir))
-    DATABASES_BASEPATH = os.path.abspath(os.path.join(os.path.dirname("__file__"), 
-       'databases'))
-    IMPORT_TRAINING_DATABASE_PATH = os.path.abspath(
-    	os.path.join(DATABASES_BASEPATH, 'training_data'))
-    IMPORT_TESTING_DATABASE_PATH = os.path.abspath(
-	    os.path.join(DATABASES_BASEPATH, 'test_data'))
-    OUTPUT_DATA_SUMMARY_PATH = os.path.abspath(
-	    os.path.join(os.path.dirname("__file__"), 'output'))
+PARENT_PATH = os.path.abspath(os.path.join(os.path.dirname("__file__"), 
+    os.path.pardir))
+DATABASES_BASEPATH = os.path.abspath(os.path.join(os.path.dirname("__file__"), 
+    'databases'))
+IMPORT_TRAINING_DATABASE_PATH = os.path.abspath(
+    os.path.join(DATABASES_BASEPATH, 'training_data'))
+IMPORT_TESTING_DATABASE_PATH = os.path.abspath(
+    os.path.join(DATABASES_BASEPATH, 'test_data'))
+OUTPUT_DATA_SUMMARY_PATH = os.path.abspath(
+    os.path.join(os.path.dirname("__file__"), 'output'))
 ```
 
 
