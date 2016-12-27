@@ -23,6 +23,20 @@ Packages help the world go 'round. If you've correctly installed the module, you
 
 Note: ``` from nanogbcdt.DataUtil import DataUtil ``` imports the actual API, called nanogbcdt. Within that file, it imports 'DataUtil', which contains all the functions to manipulate data. 
 
+## Setting the directory structure. 
+Default folders to store the outputs of your models have already been created. However, regardless of the system you're using, it's critical to make sure that the directories are generically defined. 
+
+``` python
+    PARENT_PATH = os.path.abspath(os.path.join(os.path.dirname("__file__"), os.path.pardir))
+    DATABASES_BASEPATH = os.path.abspath(os.path.join(os.path.dirname("__file__"), 'databases'))
+    IMPORT_TRAINING_DATABASE_PATH = os.path.abspath(
+    	os.path.join(DATABASES_BASEPATH, 'training_data'))
+    IMPORT_TESTING_DATABASE_PATH = os.path.abspath(
+	os.path.join(DATABASES_BASEPATH, 'test_data'))
+    OUTPUT_DATA_SUMMARY_PATH = os.path.abspath(
+	os.path.join(os.path.dirname("__file__"), 'output'))
+```
+
 
 
 
