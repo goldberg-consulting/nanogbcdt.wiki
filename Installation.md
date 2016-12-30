@@ -4,14 +4,22 @@ As the PyPi package is not yet ready for prime time, the following should be don
 
 1. Browse to the terminal and clone the repository to your computer and enter the following: 
   
-  ``` git clone https://github.com/eli-s-goldberg/Praetorius_Goldberg_2016.git ```
+  ``` git clone https://github.com/eli-s-goldberg/nanogbcdt.git ```
 
 2. (optional) Initialize and activate a new virtual environment (3.5.2). 
 This can be done in an IDE (e.g., pycharm), or via the terminal.
   1. Succinct direction can be found here [Setting up and using Python3 Virtualenv](https://gist.github.com/evansneath/4582716)
 
-3. Browse to the folder containing the directory ```Praetorius_Goldberg_2016``` and provide the following command in the terminal to load all the package dependencies: 
+3. Browse to the folder containing the directory ```nanogbcdt``` and provide the following command in the terminal to load all the package dependencies: 
 
-  ```sudo pip install -e \Praetorius_Goldberg_2016```
+  ```sudo pip install -e \nanogbcdt```
 
+This will install a package called ```NatVsTech```. The package can then be imported as follows: 
+
+```python 
+#import
+from nanogbcdt.DataUtil import DataUtil
+from nanogbcdt.NatVsTech import NatVsTech
+
+```
 In the future, when the development for this package has reached a pareto point, it will be hosted via PyPi, enabling it to be simply installed via the pip command.
